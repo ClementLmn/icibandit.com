@@ -9,7 +9,8 @@ import { renderRichText, type SbBlokData } from "@storyblok/astro";
 const { blok } = Astro.props;
 
 //temp client duplicate to 8
-blok.clients = [
+
+const clients = [
     ...blok.clients,
     ...blok.clients,
     ...blok.clients,
@@ -19,13 +20,15 @@ blok.clients = [
     ...blok.clients,
     ...blok.clients,
 ];
+
+console.log(blok);
 ---
 
-<div id="infos" class="container-main px-gutter relative pt-50 pb-120 lg:pt-110 lg:pb-210">
+<div id="infos" class="container-main relative pt-50 pb-120 lg:pt-110 lg:pb-210">
     <div
         class="absolute top-0 -right-10 -left-10 h-30 origin-top-right rotate-2 border-t-4 border-t-black bg-white md:h-55"
     ></div>
-    <div class="mx-auto flex w-full flex-col gap-50 sm:w-10/12 lg:gap-90">
+    <div class="px-gutter mx-auto flex w-full flex-col gap-50 sm:w-10/12 md:w-9/12 lg:gap-80">
         <div
             class="flex w-full flex-col-reverse items-center gap-40 lg:flex-row lg:items-start lg:justify-between lg:gap-0"
         >
@@ -33,7 +36,7 @@ blok.clients = [
                 {
                     blok.titre_infos && (
                         <div>
-                            <h2 class="infos-title font-schoolbell text-red relative inline-block -rotate-2 text-[3.4rem] opacity-0 md:text-[4.8rem]">
+                            <h2 class="infos-title font-schoolbell text-red relative inline-block -rotate-2 text-[3.4rem] leading-37 opacity-0 md:text-[4.4rem] md:leading-50">
                                 {blok.titre_infos}
                             </h2>
                         </div>
@@ -48,7 +51,7 @@ blok.clients = [
             {
                 blok.image_1_infos && (
                     <SBImage
-                        class="infos-img-1 w-full max-w-250 lg:w-4/10 lg:max-w-none"
+                        class="infos-img-1 w-10/12 max-w-200 lg:w-3/10 lg:max-w-none"
                         image={blok.image_1_infos}
                     />
                 )
@@ -60,7 +63,7 @@ blok.clients = [
             {
                 blok.image_2_infos && (
                     <SBImage
-                        class="infos-img-2 w-full max-w-250 lg:w-4/10 lg:max-w-none"
+                        class="infos-img-2 w-10/12 max-w-200 lg:w-3/10 lg:max-w-none"
                         image={blok.image_2_infos}
                     />
                 )
@@ -73,15 +76,15 @@ blok.clients = [
                 }
                 <Icon
                     name="deco/dotted-line"
-                    class="text-red absolute -top-60 -left-220 hidden h-auto w-360 scale-x-[-1] rotate-[-60deg] xl:block"
+                    class="text-red absolute -top-40 -left-160 hidden h-auto w-250 scale-x-[-1] rotate-[-60deg] xl:block"
                 />
             </div>
         </div>
     </div>
     {
-        blok.clients.length && (
+        clients.length && (
             <div class="mx-auto mt-70 flex w-10/12 flex-wrap items-center justify-center gap-40 lg:mt-140">
-                {blok.clients.map((client: SbBlokData) => (
+                {clients.map((client: SbBlokData) => (
                     <SBImage
                         class="h-60 w-[calc(50%-40px)] object-contain sm:w-[calc(33.333%-40px)] lg:w-[calc(20%-40px)]"
                         image={client}

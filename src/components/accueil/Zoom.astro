@@ -15,7 +15,7 @@ const textColors = {
 
 <div
     id="zoom"
-    class="container-main px-gutter relative bg-(--zoom-bg-color) bg-[url('/src/assets/grid.svg')] bg-size-[1440px] bg-top bg-repeat pt-110 pb-120 text-(--zoom-text-color) md:pt-220 md:pb-210 2xl:bg-size-[100%]"
+    class="container-main px-gutter relative bg-(--zoom-bg-color) bg-[url('/src/assets/grid.svg')] bg-size-[1440px] bg-top bg-repeat pt-110 pb-120 text-(--zoom-text-color) md:pt-180 md:pb-210 2xl:bg-size-[100%]"
     style={{
         "--zoom-bg-color": blok.background_color_zoom.color,
         "--zoom-title-color": blok.title_color_zoom.color,
@@ -24,34 +24,34 @@ const textColors = {
     }}
 >
     <Bandeau class="absolute -top-65 left-0 -rotate-2">
-        <Icon name="eye" class={`w-41 h-32 md:h-60 md:w-76 text-(--zoom-bg-color)`} />
+        <Icon name="eye" class={`w-41 h-32 text-(--zoom-bg-color)`} />
     </Bandeau>
-    <div class="mx-auto w-full lg:w-10/12">
+    <div class="mx-auto w-full lg:w-9/12">
         <div class="flex w-full flex-col md:flex-row md:items-start">
             <div class="px-gutter relative w-full md:w-6/10">
                 {
                     blok.titre_zoom && (
-                        <h2 class="mb-32 text-[3.8rem] leading-46 font-bold md:mb-0 md:text-[5.4rem] md:leading-65">
+                        <h2 class="mb-32 text-[3.8rem] leading-46 font-bold md:mb-0">
                             {blok.titre_zoom}
                         </h2>
                     )
                 }
                 {
                     blok.sous_titre_zoom && (
-                        <p class="zoom-title font-schoolbell inline-block rotate-2 text-[3.4rem] leading-37 text-(--zoom-title-color) md:text-[4.4rem] md:leading-61">
+                        <p class="zoom-title font-schoolbell inline-block rotate-2 text-[3.4rem] leading-37 text-(--zoom-title-color) md:text-[4.4rem] md:leading-50">
                             {blok.sous_titre_zoom}
                         </p>
                     )
                 }
                 <Icon
                     name="deco/wheat"
-                    class="deco-wheat absolute -top-40 -right-80 hidden h-auto w-200 text-(--zoom-title-color) xl:block"
+                    class="deco-wheat absolute -top-40 -right-80 hidden h-auto w-150 text-(--zoom-title-color) xl:block"
                 />
             </div>
             <div class="px-gutter w-full pt-20 md:w-4/10 md:pt-70">
                 {
                     blok.description_zoom && (
-                        <div class="text-[2.8rem] leading-34">{blok.description_zoom}</div>
+                        <div class="text-[2rem] leading-24">{blok.description_zoom}</div>
                     )
                 }
                 {

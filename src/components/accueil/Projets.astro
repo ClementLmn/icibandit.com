@@ -15,21 +15,19 @@ const projets = [...blok.projets];
 const categories = Array.from(new Set(projets.map((project: any) => project.content?.categorie)));
 ---
 
-<div id="projets" class="container-main relative pt-90 pb-110 md:pt-180 md:pb-210">
+<div id="projets" class="container-main relative pt-90 pb-110 md:pt-160 md:pb-180">
     <Bandeau direction="left" word="Work" class="absolute -top-65 left-0 rotate-2">
-        <Icon name="crown" class={`w-41 h-31 md:w-68 md:h-52`} />
+        <Icon name="crown" class={`w-41 h-31`} />
     </Bandeau>
-    <div class="px-gutter mx-auto flex w-full flex-col items-center md:w-10/12">
+    <div class="px-gutter mx-auto flex w-full flex-col items-center md:w-9/12">
         {
             blok.titre_projets && (
-                <h2 class="text-center text-[3.8rem] leading-46 font-bold md:text-[5.4rem] md:leading-65">
-                    {blok.titre_projets}
-                </h2>
+                <h2 class="text-center text-[3.8rem] leading-46 font-bold">{blok.titre_projets}</h2>
             )
         }
         {
             blok.sous_titre_projets && (
-                <p class="projets-title font-schoolbell -rotate-2 text-center text-[3.4rem] leading-37 md:text-[4.4rem] md:leading-61">
+                <p class="projets-title font-schoolbell -rotate-2 text-center text-[3.4rem] leading-37 md:text-[4.4rem] md:leading-50">
                     {blok.sous_titre_projets}
                 </p>
             )
@@ -79,7 +77,7 @@ const categories = Array.from(new Set(projets.map((project: any) => project.cont
         projets && projets.length > 0 && (
             <div
                 id="projects-grid"
-                class="xs:gap-y-10 mx-auto mt-30 flex flex-wrap gap-y-30 md:mt-90"
+                class="xs:gap-y-10 mx-auto mt-30 flex flex-wrap gap-y-30 md:mt-90 lg:mx-auto lg:w-10/12"
             >
                 {projets.map((project: any, index) => (
                     <div

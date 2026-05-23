@@ -14,7 +14,7 @@ const { blok } = Astro.props;
 
 <div
     id="haut"
-    class="bg-yellow container-main relative overflow-hidden bg-[url('/src/assets/grid-yellow.svg')] bg-size-[1440px] bg-top bg-repeat pt-30 pb-70 lg:pb-210 2xl:bg-size-[100%]"
+    class="bg-yellow container-main relative overflow-hidden bg-[url('/src/assets/grid-yellow.svg')] bg-size-[1440px] bg-top bg-repeat pt-30 pb-70 lg:pb-120 2xl:bg-size-[100%]"
 >
     <Icon
         name="deco/wave"
@@ -40,18 +40,15 @@ const { blok } = Astro.props;
             ))
         }
     </div>
-    <div class="relative z-1 mx-auto flex w-10/12 flex-col items-center justify-center">
+    <div class="relative z-1 mx-auto flex w-8/12 flex-col items-center justify-center">
         <div class="w-9/10 self-start">
             <GrosLogo class="gros-logo w-full overflow-visible" />
         </div>
         {
             hasRichTextContent(blok.tagline) && (
-                <div
-                    id="haut-tagline"
-                    class="mt-25 flex translate-y-20 items-center opacity-0 md:mt-0"
-                >
+                <div id="haut-tagline" class="mt-25 flex translate-y-20 items-center opacity-0">
                     <svg
-                        class="-mr-10 hidden h-118 w-39 md:block"
+                        class="-mr-10 hidden h-90 w-30 md:block"
                         viewBox="0 0 39 118"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -63,11 +60,11 @@ const { blok } = Astro.props;
                     </svg>
 
                     <h1
-                        class="[&_strong]:text-blue [&_em]:font-schoolbell text-center text-[5rem] leading-61 font-semibold lg:text-[7rem] lg:leading-110 lg:whitespace-nowrap [&_em]:font-normal [&_em]:not-italic [&_strong]:font-semibold"
+                        class="[&_strong]:text-blue [&_em]:font-schoolbell text-center text-[5rem] leading-61 font-semibold lg:whitespace-nowrap [&_em]:font-normal [&_em]:not-italic [&_strong]:font-semibold"
                         set:html={renderRichText(blok.tagline)}
                     />
                     <svg
-                        class="-mr-10 hidden h-118 w-39 md:block"
+                        class="-mr-10 hidden h-90 w-30 md:block"
                         viewBox="0 0 39 118"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -130,6 +127,10 @@ const { blok } = Astro.props;
                 "<+=0.5",
             );
     };
+
+    document.addEventListener("storyblok-live-preview-updated", () => {
+        init();
+    });
 
     init();
 </script>

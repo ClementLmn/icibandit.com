@@ -34,7 +34,7 @@
 
     body {
         font-family: var(--font-epilogue);
-        @apply text-[2.4rem] leading-33 md:text-[3.2rem] md:leading-39;
+        @apply text-[1.6rem] leading-22 md:text-[2.2rem] md:leading-26;
         font-weight: 400;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
